@@ -30,7 +30,7 @@ npm run build
 npm run preview
 ```
 
-The deployable static site is generated in `dist/`. Run `npm run lint` to check the source code.
+The deployable static site is generated in `dist/`. Run `npm run lint` to check the source code. The editable Vite entry page lives in `app/index.html`; the root `index.html` is the built page that GitHub Pages serves.
 
 ## Deploy to GitHub Pages
 
@@ -43,8 +43,10 @@ The deployable static site is generated in `dist/`. Run `npm run lint` to check 
    git push origin main
    ```
 
-3. On GitHub, open the repository’s **Settings → Pages**. Under **Build and deployment**, select **GitHub Actions** as the source.
-4. Open the repository’s **Actions** tab. The “Deploy portfolio to GitHub Pages” workflow will run after the push. When it finishes, GitHub displays the site URL in the workflow summary.
+3. On GitHub, open the repository’s **Settings → Pages**. Either publishing mode works:
+   - **Deploy from a branch** → choose `main` and `/ (root)`. The already-built static files at the root will be served directly.
+   - **GitHub Actions** → select this if you prefer the included workflow to build and deploy on every push.
+4. Open the repository’s **Actions** tab. The “Deploy portfolio to GitHub Pages” workflow will run after each push; its completed build is also ready if you later switch to GitHub Actions publishing.
 5. For the existing custom domain, enter `ravimule.co.in` in **Settings → Pages → Custom domain**, save it, and enable **Enforce HTTPS** once GitHub makes it available. The included `public/CNAME` keeps this setting intact on future deploys.
 6. Ensure the domain’s DNS records already point to GitHub Pages. If they need changing, use GitHub’s current custom-domain DNS instructions for your domain provider; do not remove mail-related DNS records.
 
