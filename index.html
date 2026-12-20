@@ -12,4 +12,36 @@ header,main,footer{max-width:1240px}header,footer,section+section,.role{border-c
 <body><header><a class="brand" href="#profile"><img src="https://ravimule.co.in/img/fav.png" alt="">RaviMule</a><nav aria-label="Main"><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="themes" role="group" aria-label="Color theme"><button type="button" data-color="indigo" style="--swatch:#b8a5ff" aria-label="Indigo" aria-pressed="false" title="Indigo"></button><button type="button" data-color="ocean" style="--swatch:#79ddff" aria-label="Ocean" aria-pressed="false" title="Ocean"></button><button type="button" data-color="mint" style="--swatch:#85f0bf" aria-label="Mint" aria-pressed="false" title="Mint"></button><button type="button" data-color="coral" style="--swatch:#ff9f9a" aria-label="Coral" aria-pressed="false" title="Coral"></button><button type="button" data-color="amber" style="--swatch:#ffda89" aria-label="Amber" aria-pressed="false" title="Amber"></button></div></header><main><section class="hero" id="profile"><div><p class="label">Commerce engineering · Pune, India</p><h1>Ravi Mule</h1><p class="lead">Magento developer &amp; technical lead.</p><p>I’m Ravikiran Ashokrao Mule. I work across Magento storefronts, PHP services and JavaScript interfaces, from the first requirement through release.</p><a class="button" href="#skills">Explore my skills ↓</a></div><figure><img src="./assets/ravi-portrait.jpg" width="691" height="920" fetchpriority="high" alt="Portrait of Ravikiran Mule"><figcaption>Ravikiran Mule / Pune, Maharashtra</figcaption></figure></section>
 <section id="skills"><p class="label">Technical toolkit</p><h2>Skills &amp; technologies</h2><div class="skill-grid"><article class="skill-card"><h3>Commerce</h3><ul><li style="--delay:0ms">Magento 2.x</li><li style="--delay:50ms">Magento 1.x</li><li style="--delay:100ms">Magento Cloud</li><li style="--delay:150ms">PHP</li><li style="--delay:200ms">MySQL</li><li style="--delay:250ms">REST / SOAP</li></ul></article><article class="skill-card"><h3>Front end</h3><ul><li style="--delay:0ms">React</li><li style="--delay:50ms">JavaScript</li><li style="--delay:100ms">Knockout</li><li style="--delay:150ms">jQuery</li><li style="--delay:200ms">HTML</li><li style="--delay:250ms">CSS</li></ul></article><article class="skill-card"><h3>Tools & delivery</h3><ul><li style="--delay:0ms">Git</li><li style="--delay:50ms">SVN</li><li style="--delay:100ms">AWS</li><li style="--delay:150ms">Jenkins</li><li style="--delay:200ms">Azure DevOps</li><li style="--delay:250ms">Python</li></ul></article></div></section><section id="experience"><p class="label">Career</p><h2>Engineering experience</h2><div class="role"><strong>Birlasoft Ltd.</strong><span>Technical Lead</span><span>Oct 2021 – present</span></div><div class="role"><strong>BORN Group</strong><span>Senior Software Engineer</span><span>Dec 2019 – Oct 2021</span></div><div class="role"><strong>NeoSOFT Technologies</strong><span>Software Engineer</span><span>Apr 2016 – Dec 2019</span></div><div class="role"><strong>STW Services LLP</strong><span>Software Trainee Engineer</span><span>Jun 2014 – Apr 2016</span></div></section>
 <section id="credentials"><p class="label">Professional credentials</p><h2>Certifications</h2><div class="cards"><article class="card"><img loading="lazy" src="https://ravimule.co.in/img/pro_dev-l.png" alt="Magento Professional Developer badge"><h3>Magento 2 Certified Professional Developer</h3><p>August 2020</p><a href="https://u.magento.com/certification/directory/dev/id/1822900/">Magento directory ↗</a></article><article class="card"><img loading="lazy" src="https://ravimule.co.in/img/adobe_certified_expert_magento.png" alt="Adobe Certified Expert badge"><h3>Adobe Certified Expert</h3><p>Magento</p><a href="https://www.youracclaim.com/users/ravimule">Credential profile ↗</a></article></div></section>
-<section id="contact"><p class="label">Contact</p><h2>Get in touch</h2><p><a href="mailto:ravimule91@gmail.com">ravimule91@gmail.com</a></p><div class="links"><a href="https://www.linkedin.com/in/ravimule">LinkedIn</a><a href="https://twitter.com/iamravimule">X / Twitter</a><a href="https://www.instagram.com/ravi.mule">Instagram</a><a href="https://www.facebook.com/ravimule">Facebook</a></div></section></main><footer>Ravikiran Mule<a href="#profile">Back to top ↑</a></footer><script type="module" src="./theme.js"></script></body></html>
+<section id="contact"><p class="label">Contact</p><h2>Get in touch</h2><p><a href="mailto:ravimule91@gmail.com">ravimule91@gmail.com</a></p><div class="links"><a href="https://www.linkedin.com/in/ravimule">LinkedIn</a><a href="https://twitter.com/iamravimule">X / Twitter</a><a href="https://www.instagram.com/ravi.mule">Instagram</a><a href="https://www.facebook.com/ravimule">Facebook</a></div></section></main><footer>Ravikiran Mule<a href="#profile">Back to top ↑</a></footer><script>const buttons = [...document.querySelectorAll('[data-color]')];
+
+function selectTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.color === theme));
+  }
+}
+
+selectTheme(document.documentElement.dataset.theme || 'indigo');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    selectTheme(button.dataset.color);
+    try {
+      localStorage.setItem('rkmule-theme', button.dataset.color);
+    } catch {
+      // Theme selection still works when browser storage is unavailable.
+    }
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.skill-card').forEach(card => observer.observe(card));
+}
+</script></body></html>
